@@ -1,39 +1,35 @@
-# Regression Modelleri ile Makine Öğrenmesi Uygulaması
+# Arabaların Yakıt Tüketimini Tahmin Etmek
 
-Bu projede, Kaggle üzerinden alınan bir regresyon veri seti üzerinde farklı makine öğrenmesi algoritmaları uygulanmıştır.  
-Amaç, farklı modellerin performanslarını karşılaştırarak en başarılı sonucu elde etmektir.
+Bir arabanın gücüne, ağırlığına ve model yılına bakarak ne kadar yaktığını tahmin etmeye çalıştım. Üç regresyon modelini aynı veride karşılaştırdım.
 
-## Kullanılan Adımlar
-
-- Gerekli kütüphaneler yüklendi.
-- Veri seti yüklendi ve genel yapısı incelendi.
-- Eksik veriler temizlenerek analiz için uygun hale getirildi.
-- Özellikler (X) ve hedef değişken (y) belirlendi.
-- Veri seti eğitim ve test verisi olarak ayrıldı.
-- Üç farklı algoritma ile modeller kuruldu:
-  - Linear Regression
-  - Decision Tree Regression
-  - Random Forest Regression
-- Modellerin başarıları Mean Squared Error (MSE) metriği ile değerlendirildi.
-
-## Kullanılan Algoritmalar
-
-### Linear Regression
-Bağımlı ve bağımsız değişkenler arasındaki doğrusal ilişkiyi modellemek için kullanıldı.
-
-### Decision Tree Regression
-Veriyi dallara ayırarak tahmin yapmaya çalışan bir yöntem kullanıldı.
-
-### Random Forest Regression
-Birden fazla karar ağacı oluşturularak daha güçlü bir tahmin modeli geliştirildi.
+![Modellerin ortalama hatası](sonuc.png)
 
 ## Sonuç
 
-Modeller karşılaştırıldığında, özellikle Random Forest algoritmasının diğerlerine göre daha düşük hata oranı ile çalıştığı gözlemlendi.
+Ortalama hata mil/galon cinsinden, düşük olan iyi.
 
-## Notlar
+| Model | Yıl olmadan | Yıl eklenince |
+|---|---|---|
+| Hep ortalamayı söyleyen | 6.56 | 6.56 |
+| Doğrusal regresyon | 3.30 | 2.67 |
+| Karar ağacı | 3.99 | 2.65 |
+| **Rastgele orman** | **3.05** | **2.08** |
 
-- Tüm adımlar Jupyter Notebook üzerinde uygulanmıştır.
-- Kütüphane kurulumları proje içinde ayrıca gösterilmemiştir.
-- Çalışmalar, öğrenilen konular ve ders içeriği doğrultusunda sade bir şekilde yapılmıştır.
+Benim için asıl sonuç şu oldu: model yılını eklemek, modeli değiştirmekten daha çok işe yaradı. Yılı ekleyince basit doğrusal regresyon bile yılsız rastgele ormanı geçiyor.
 
+## İlk sürümden farkı
+
+- Veriyi bir kez bölmek yerine 5 parçaya bölüp ortalamasını aldım. Tek bölmede sonuç şansa kalabiliyor.
+- Hep ortalamayı söyleyen bir model ekledim. Diğerlerinin gerçekten bir şey öğrenip öğrenmediği böyle görünüyor.
+- `random_state` verdim, tekrar çalıştırınca aynı sayılar çıkıyor.
+
+## Veri
+
+seaborn'un [mpg veri seti](https://github.com/mwaskom/seaborn-data). 1970-1982 arası 398 araba var, beygir gücü eksik olan 6 tanesini çıkardım. Arabalar eski olduğu için bu sonuçlar bugünün arabalarına uymaz.
+
+## Çalıştırmak için
+
+```bash
+pip install -r requirements.txt
+jupyter notebook
+```
